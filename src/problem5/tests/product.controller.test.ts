@@ -1,15 +1,15 @@
 import { NextFunction, Request, Response } from 'express'
 import createError from 'http-errors'
-import { ProductController } from '../controllers/product.controller'
-import { ProductService } from '../services/product.service'
+import { ProductController } from '../src/controllers/product.controller'
+import { ProductService } from '../src/services/product.service'
 import type {
   CreateProductInput,
   ListProductsQuery,
   ProductIdParam,
   UpdateProductInput,
-} from '../validators/product.validator'
+} from '../src/validators/product.validator'
 
-jest.mock('../services/product.service', () => ({
+jest.mock('../src/services/product.service', () => ({
   ProductService: {
     createProduct: jest.fn(),
     getAllProducts: jest.fn(),
